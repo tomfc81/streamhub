@@ -261,6 +261,13 @@ export const EN = {
   Espagne: 'Spain',
   Italie: 'Italy',
   'Ouvrir les titres': 'Open titles',
+  'Lecteur intégré': 'Built-in player',
+  'Lecteur VidRift dans la fiche': 'VidRift player in the title page',
+  'Service tiers (publicité, contenu hors de StreamHub) : l’identifiant TMDB du titre est envoyé à embed.vidrift.net. Désactivé par défaut. La progression reste dans ce navigateur.':
+    'Third-party service (ads, content outside StreamHub): the title’s TMDB id is sent to embed.vidrift.net. Off by default. Progress stays in this browser.',
+  '▶ Lecteur': '▶ Player',
+  '▶ Reprendre': '▶ Resume',
+  'Lecteur intégré VidRift (service tiers)': 'Built-in VidRift player (third-party service)',
   'sur cet ordinateur': 'on this computer',
   'Sur le site internet': 'On the website',
   'Dans un onglet du navigateur': 'In a browser tab',

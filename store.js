@@ -14,6 +14,7 @@ const defaults = {
   language: 'fr-FR',
   type: 'all', // 'all' | 'movie' | 'tv'
   providers: [], // [{ id, name, logo }] — plateformes TMDB auxquelles l'utilisateur est abonné
+  vidrift: false, // lecteur intégré VidRift (vidrift.js), désactivé par défaut
 };
 
 export function loadSettings() {
