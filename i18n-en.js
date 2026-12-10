@@ -262,12 +262,12 @@ export const EN = {
   Italie: 'Italy',
   'Ouvrir les titres': 'Open titles',
   'Lecteur intégré': 'Built-in player',
-  'Lecteur VidRift dans la fiche': 'VidRift player in the title page',
-  'Service tiers (publicité, contenu hors de StreamHub) : l’identifiant TMDB du titre est envoyé à embed.vidrift.net. Désactivé par défaut. La progression reste dans ce navigateur.':
-    'Third-party service (ads, content outside StreamHub): the title’s TMDB id is sent to embed.vidrift.net. Off by default. Progress stays in this browser.',
+  'Lecteur Frembed dans la fiche': 'Frembed player in the title page',
+  'Service tiers (publicité, contenu hors de StreamHub) : l’identifiant TMDB du titre est envoyé à frembed.rest. Désactivé par défaut. Le dernier épisode ouvert reste dans ce navigateur. Un titre absent de Frembed laisse le lecteur vide.':
+    'Third-party service (ads, content outside StreamHub): the title’s TMDB id is sent to frembed.rest. Off by default. The last episode opened stays in this browser. A title missing from Frembed leaves the player empty.',
   '▶ Lecteur': '▶ Player',
   '▶ Reprendre': '▶ Resume',
-  'Lecteur intégré VidRift (service tiers)': 'Built-in VidRift player (third-party service)',
+  'Lecteur intégré Frembed (service tiers)': 'Built-in Frembed player (third-party service)',
   'sur cet ordinateur': 'on this computer',
   'Sur le site internet': 'On the website',
   'Dans un onglet du navigateur': 'In a browser tab',

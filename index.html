@@ -5,7 +5,7 @@
   <!-- Sécurité (version 2.3.4) : la page ne charge ses scripts que depuis StreamHub et ne contacte que ces serveurs
        (TMDB, Streaming Availability, comptes Supabase, relais, Wikidata, mots de passe divulgués ; Supabase local pour
        les tests). Un serveur ajouté dans le code doit aussi l'être ici. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org; connect-src 'self' https://api.themoviedb.org https://streaming-availability.p.rapidapi.com https://bfcmqdvztmkpqwamwejp.supabase.co https://streamhub-relay.arthursavournin.workers.dev https://www.wikidata.org https://api.pwnedpasswords.com http://127.0.0.1:54321 http://localhost:54321; frame-src https://embed.vidrift.net; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org; connect-src 'self' https://api.themoviedb.org https://streaming-availability.p.rapidapi.com https://bfcmqdvztmkpqwamwejp.supabase.co https://streamhub-relay.arthursavournin.workers.dev https://www.wikidata.org https://api.pwnedpasswords.com http://127.0.0.1:54321 http://localhost:54321; frame-src https://frembed.rest; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070d1a">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -191,8 +191,8 @@
           </div>
           <fieldset class="choice-list">
             <legend>Lecteur intégré <em>facultatif</em></legend>
-            <label class="choice"><input type="checkbox" name="vidrift">
-              <span>Lecteur VidRift dans la fiche<em>Service tiers (publicité, contenu hors de StreamHub) : l’identifiant TMDB du titre est envoyé à embed.vidrift.net. Désactivé par défaut. La progression reste dans ce navigateur.</em></span></label>
+            <label class="choice"><input type="checkbox" name="frembed">
+              <span>Lecteur Frembed dans la fiche<em>Service tiers (publicité, contenu hors de StreamHub) : l’identifiant TMDB du titre est envoyé à frembed.rest. Désactivé par défaut. Le dernier épisode ouvert reste dans ce navigateur. Un titre absent de Frembed laisse le lecteur vide.</em></span></label>
           </fieldset>
         </section>
 

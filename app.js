@@ -11,7 +11,7 @@ import { loadTitles, suggest, splitNumber, arrangeSagas } from './search.js';
 import { sagaTitles, universeTitles, genreTitles } from './suggestions.js';
 import { initSpatialNav } from './nav.js';
 import * as library from './library.js';
-import { openPlayer, savedProgress } from './vidrift.js';
+import { openPlayer, savedProgress } from './frembed.js';
 
 // Interface en anglais si choisi (Réglages → Pays et langue) : traduit la page dès maintenant et tout ce qui
 // s'y ajoutera (voir i18n.js). En français, ne fait rien.
@@ -1491,7 +1491,7 @@ function episodeHtml(ep) {
       <strong>${number}. ${esc(ep.name)}${ep.filler ? '<span class="filler-tag">Filler</span>' : ''}</strong>
       <small>${[ep.filler != null ? `épisode ${ep.episode_number}` : '', upcoming ? `Diffusion le ${frDate(ep.air_date)}` : frDate(ep.air_date), ep.runtime ? `${ep.runtime} min` : ''].filter(Boolean).join(' · ')}</small>
       <p class="episode-overview">${esc(ep.overview || 'Pas encore de résumé en français.')}</p>
-      ${settings.vidrift ? '<button type="button" class="btn episode-vr" data-vr-play title="Lecteur intégré VidRift (service tiers)">▶ Lecteur</button>' : ''}
+      ${settings.frembed ? '<button type="button" class="btn episode-embed" data-embed-play title="Lecteur intégré Frembed (service tiers)">▶ Lecteur</button>' : ''}
       <div class="episode-links"></div>
     </div>
   </li>`;
@@ -1832,7 +1832,7 @@ function renderDetail(item, type) {
             <button type="button" class="btn like-btn" data-like aria-pressed="false">♡ J’aime</button>
             <button type="button" class="btn hero-pick" data-hero-pick aria-pressed="false" title="Mettre ce titre en grand en haut de l’accueil">☆ À l’affiche</button>
             ${trailer ? `<a class="btn" href="https://www.youtube.com/watch?v=${esc(trailer.key)}" target="_blank" rel="noopener">▶ Bande-annonce</a>` : ''}
-            ${settings.vidrift ? `<button type="button" class="btn" data-vr-play title="Lecteur intégré VidRift (service tiers)">${type === 'tv' && savedProgress(type, item.id) ? '▶ Reprendre' : '▶ Lecteur'}</button>` : ''}
+            ${settings.frembed ? `<button type="button" class="btn" data-embed-play title="Lecteur intégré Frembed (service tiers)">${type === 'tv' && savedProgress(type, item.id) ? '▶ Reprendre' : '▶ Lecteur'}</button>` : ''}
           </div>
         </div>
       </div>
@@ -2106,7 +2106,7 @@ function waitForDirectLink(link, event) {
   return true;
 }
 
-// Lecteur intégré (vidrift.js) : le titre de la fiche, ou l'épisode du bouton cliqué (numérotation TMDB d'origine)
+// Lecteur intégré (frembed.js) : le titre de la fiche, ou l'épisode du bouton cliqué (numérotation TMDB d'origine)
 function playEmbedded(btn) {
   const ep = btn.closest('.episode');
   const { type, id } = current;
@@ -2115,14 +2115,13 @@ function playEmbedded(btn) {
     type,
     id,
     title,
-    lang: (settings.language || 'fr-FR').slice(0, 2),
     ...(ep && { season: Number(ep.dataset.origSeason), episode: Number(ep.dataset.origEpisode) }),
     onStart: ({ season, episode }) => {
       if (current?.id !== id || current?.type !== type) return;
       const epEl = type === 'tv' ? el.detail.querySelector(`.episode[data-orig-season="${season}"][data-orig-episode="${episode}"]`) : null;
       library.recordWatch({
         ...currentEntry(),
-        platform: 'VidRift',
+        platform: 'Frembed',
         service: null,
         page: '',
         ...(type === 'tv' && { season, episode, episodeName: epEl ? $('strong', epEl).textContent.replace(/^\d+\.\s*/, '') : undefined }),
@@ -2466,7 +2465,7 @@ function fillSettings() {
   const f = el.settingsForm;
   f.tmdbKey.value = settings.tmdbKey;
   f.saKey.value = settings.saKey;
-  f.vidrift.checked = !!settings.vidrift;
+  f.frembed.checked = !!settings.frembed;
   fillRegions();
   f.openIn.value = settings.desktopApps ?? settings.primeApp ? 'app' : 'web';
   f.glass.value = settings.glass || 'auto';
@@ -2916,7 +2915,7 @@ el.settingsForm.addEventListener('submit', (e) => {
     ...settings,
     tmdbKey,
     saKey: f.saKey.value.trim(),
-    vidrift: f.vidrift.checked,
+    frembed: f.frembed.checked,
     relay: undefined, // plus réglable depuis la version 2.3.4 (voir relayUrl)
     region: f.region.value,
     desktopApps: f.openIn.value === 'app',
@@ -3045,8 +3044,8 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  const vr = target.closest('[data-vr-play]');
-  if (vr && current?.item && settings.vidrift) return playEmbedded(vr);
+  const embed = target.closest('[data-embed-play]');
+  if (embed && current?.item && settings.frembed) return playEmbedded(embed);
 
   const download = target.closest('[data-download]');
   if (download && current?.item) {

@@ -1946,8 +1946,13 @@ html:has(dialog[open]) { overflow: hidden; }
   .confirm:has(.progress-pick) .like-btn[aria-pressed="true"] { color: var(--mine); }
 }
 
-/* Lecteur intégré VidRift (vidrift.js) : fenêtre 16/9 par-dessus la fiche ; le lecteur a sa propre flèche retour */
-.vidrift-player { width: min(1100px, 96vw); max-width: none; max-height: 96vh; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 12px; background: #000; overflow: hidden; }
-.vidrift-player::backdrop { background: rgb(0 0 0 / 0.85); }
-.vidrift-player iframe { display: block; width: 100%; height: 100%; border: 0; }
-.episode-vr { margin-top: 0.4rem; }
+/* Lecteur intégré Frembed (frembed.js) : barre fine (titre + croix) au-dessus d'un lecteur 16/9 */
+.embed-player { width: min(1100px, 96vw); max-width: none; max-height: 96vh; padding: 0; border: 0; border-radius: 12px; background: #000; overflow: hidden; }
+.embed-player[open] { display: flex; flex-direction: column; }
+.embed-player::backdrop { background: rgb(0 0 0 / 0.85); }
+.embed-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.35rem 0.5rem 0.35rem 0.9rem; font-size: 0.85rem; color: #ddd; }
+.embed-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.embed-close { flex: none; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 1rem; cursor: pointer; }
+.embed-close:hover, .embed-close:focus-visible { background: rgb(255 255 255 / 0.15); }
+.embed-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(96vh - 2.7rem); border: 0; }
+.episode-embed { margin-top: 0.4rem; }
